@@ -27,11 +27,11 @@
   var BOXES = {
     "6": {
       signature: "🍪 6 — Brown Butter Chocolate Chip",
-      seasonal: "🍪 6 — Snickerdoodle"
+      seasonal: "☃️ 6 — Brown Butter Snickerdoodle"
     },
     "12": {
       signature: "🍪 12 — Brown Butter Chocolate Chip",
-      seasonal: "🍪 12 — Snickerdoodle",
+      seasonal: "☃️ 12 — Brown Butter Snickerdoodle",
       half: "🤎 12 — Half Chocolate Chip + Half Snickerdoodle"
     }
   };

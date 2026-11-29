@@ -36,13 +36,15 @@ character for character, emoji and em dash included. These are the ones in use:
 ```
 🍪 6 — Brown Butter Chocolate Chip
 🍪 12 — Brown Butter Chocolate Chip
-🍪 6 — Snickerdoodle
-🍪 12 — Snickerdoodle
+☃️ 6 — Brown Butter Snickerdoodle
+☃️ 12 — Brown Butter Snickerdoodle
 🤎 12 — Half Chocolate Chip + Half Snickerdoodle
 ```
 
-If the Google Form doesn't have an exact match, Google throws the order away and
-the website still says thank you, so copy and paste rather than retyping.
+Google records whatever text the website sends, even text that isn't one of the
+answer choices (tested), so a mismatch doesn't lose the order. It does land in
+the spreadsheet as an off-menu label, which throws off the form's own summary and
+any filter or sort by box, so copy and paste rather than retyping.
 
 No photo of the new flavor yet? Put this in place of the `<img>` on its card, and
 swap in the real photo when you have one:
@@ -102,7 +104,14 @@ To check a week off, add the date to the address: http://localhost:8000/?preview
 
 The form sends each order to the Google Form, so orders show up in Google Forms and its spreadsheet as before. The question IDs and answer text live in `js/order.js`. If you change a question in the Google Form, update that file to match.
 
-The website can't tell whether Google accepted an order. After any change to the form, place a test order, check that it arrives, then delete it.
+The website can't tell whether Google accepted an order: the browser isn't allowed
+to read Google's reply, so a rejected order would still show the thank-you screen.
+After any change to the form, place a test order, check that it arrives, then
+delete it.
+
+To check the website against the form without touching the spreadsheet, compare
+`entry.` IDs and answer choices: open the form's page source and search for
+`FB_PUBLIC_LOAD_DATA_`, which lists every question ID and option.
 
 ## The contact form
 
