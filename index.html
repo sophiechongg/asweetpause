@@ -104,14 +104,15 @@
                 </label>
 
                 <!-- SEASONAL FLAVOR: change the photo, name and note on this card and the second photo
-                     in "Half and half". Then update the seasonal answers in js/order.js and the Google Form. -->
+                     in "Half and half". Then update the seasonal answers in js/order.js and the Google Form.
+                     No photo yet? Use the placeholder shape below in place of the img. -->
                 <label class="flavor">
                   <input type="radio" name="flavor" value="seasonal" required>
                   <span class="flavor-card">
-                    <img class="flavor-photo" src="assets/img/flavor-pumpkin-maple.jpg" alt="" width="480" height="480" loading="lazy">
+                    <span class="flavor-photo flavor-photo--soon" aria-hidden="true">&#10022;</span>
                     <span class="flavor-text">
-                      <span class="flavor-name">Brown butter pumpkin with maple glaze</span>
-                      <span class="flavor-note">Soft, spiced, and only here for fall.</span>
+                      <span class="flavor-name">Brown butter snickerdoodle</span>
+                      <span class="flavor-note">Cinnamon sugar, soft in the middle, crisp at the edge.</span>
                     </span>
                   </span>
                 </label>
@@ -121,15 +122,16 @@
                   <span class="flavor-card">
                     <span class="flavor-photo flavor-photo--pair">
                       <img src="assets/img/flavor-chocolate-chip.jpg" alt="" width="480" height="480" loading="lazy">
-                      <img src="assets/img/flavor-pumpkin-maple.jpg" alt="" width="480" height="480" loading="lazy">
+                      <span class="flavor-photo--soon" aria-hidden="true">&#10022;</span>
                     </span>
                     <span class="flavor-text">
                       <span class="flavor-name">Half and half</span>
-                      <span class="flavor-note">Six of each, in a box of 12.</span>
+                      <span class="flavor-note">Six chocolate chip, six snickerdoodle, in a box of 12.</span>
                     </span>
                   </span>
                 </label>
               </div>
+              <p class="field-note">Cookies are baked six to a flavor, so a box of 12 can hold two. Ginger molasses joins the menu next week.</p>
               <p class="field-error"></p>
             </fieldset>
 

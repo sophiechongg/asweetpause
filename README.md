@@ -30,6 +30,27 @@ Update three places, then place a test order:
 2. In the Google Form, update the answer choices in "Choose your box".
 3. In `js/order.js`, update the `seasonal` and `half` answers so they match the Google Form exactly, emoji included.
 
+The answer choices in "Choose your box" have to match `BOXES` in `js/order.js`
+character for character, emoji and em dash included. These are the ones in use:
+
+```
+🍪 6 — Brown Butter Chocolate Chip
+🍪 12 — Brown Butter Chocolate Chip
+🍪 6 — Snickerdoodle
+🍪 12 — Snickerdoodle
+🤎 12 — Half Chocolate Chip + Half Snickerdoodle
+```
+
+If the Google Form doesn't have an exact match, Google throws the order away and
+the website still says thank you, so copy and paste rather than retyping.
+
+No photo of the new flavor yet? Put this in place of the `<img>` on its card, and
+swap in the real photo when you have one:
+
+```html
+<span class="flavor-photo flavor-photo--soon" aria-hidden="true">&#10022;</span>
+```
+
 Flavor photos match each other: a cookie broken in half and stacked on the white plate, seen from the side, cropped square and close around the cookie. Crop it square in the Photos app and export it into `Photos/`, then run this from the project folder:
 
 ```
@@ -45,7 +66,7 @@ The days and times live at the top of `js/main.js`. The same times are written i
 At the top of `js/main.js`, set `SOLD_OUT_THROUGH` to this week's Saturday date, then publish:
 
 ```js
-var SOLD_OUT_THROUGH = "2026-11-21";
+var SOLD_OUT_THROUGH = "2026-12-12";
 ```
 
 Ordering closes right away, and the cookies stay on the page as a menu. It opens again on its own on Sunday at 8 AM, so there's nothing to switch back. Setting it to `""` reopens ordering immediately.
@@ -62,9 +83,9 @@ For a week you already know about, like travel or a holiday, add it to `TIME_OFF
 ```js
 var TIME_OFF = [
   {
-    from: "2026-11-21",
-    to: "2026-11-28",
-    message: "No cookies this week: I'm home with my family for Thanksgiving. Ordering opens again Sunday, November 29 at 8 AM, with the winter menu: the classic chocolate chip, snickerdoodle, and ginger molasses."
+    from: "2026-12-19",
+    to: "2026-12-26",
+    message: "No cookies this week: I'm away for the holidays. Ordering opens again Sunday, December 27 at 8 AM."
   }
 ];
 ```
@@ -75,7 +96,7 @@ var TIME_OFF = [
 
 Ordering closes itself on those dates and opens again afterwards, so there's nothing to switch back. Add as many as you like, separated by commas. Old ones can stay or be deleted.
 
-To check a week off, add the date to the address: http://localhost:8000/?preview=2026-11-23
+To check a week off, add the date to the address: http://localhost:8000/?preview=2026-12-22
 
 ## How the order form works
 

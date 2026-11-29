@@ -311,6 +311,7 @@ p { margin: 0; }
 .field legend { margin-bottom: 0.55rem; padding: 0; }
 .field-label { font-size: 0.95rem; font-weight: 700; }
 .optional { font-weight: 400; color: var(--muted); }
+.field-note { font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
 .field-error { font-size: 0.875rem; font-weight: 700; color: var(--error); }
 .field-error:empty { display: none; }
 .field-pair {
@@ -440,8 +441,20 @@ p { margin: 0; }
   border-radius: 50%;
   object-fit: cover;
 }
+/* Stands in for a flavor photo that hasn't been taken yet */
+.flavor-photo--soon {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed var(--taupe);
+  background: var(--parchment-deep);
+  color: var(--maple);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
 .flavor-photo--pair { position: relative; display: block; }
-.flavor-photo--pair img {
+.flavor-photo--pair img,
+.flavor-photo--pair .flavor-photo--soon {
   position: absolute;
   top: 0.6rem;
   width: 3.3rem;
@@ -449,10 +462,11 @@ p { margin: 0; }
   border: 2px solid var(--field);
   border-radius: 50%;
   object-fit: cover;
+  font-size: 0.85rem;
 }
-.flavor-photo--pair img:first-child { left: 0; }
-.flavor-photo--pair img:last-child { right: 0; }
-.flavor input:checked + .flavor-card .flavor-photo--pair img { border-color: var(--parchment-deep); }
+.flavor-photo--pair > :first-child { left: 0; }
+.flavor-photo--pair > :last-child { right: 0; }
+.flavor input:checked + .flavor-card .flavor-photo--pair > * { border-color: var(--parchment-deep); }
 .flavor-text { display: grid; gap: 0.1rem; }
 .flavor-name { font-weight: 700; line-height: 1.3; }
 .flavor-note { font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
@@ -600,7 +614,8 @@ p { margin: 0; }
   .field-pair { grid-template-columns: 1fr; }
   .flavor-card { gap: 0.8rem; }
   .flavor-photo { width: 3.75rem; height: 3.75rem; }
-  .flavor-photo--pair img { top: 0.5rem; width: 2.75rem; height: 2.75rem; }
+  .flavor-photo--pair img,
+  .flavor-photo--pair .flavor-photo--soon { top: 0.5rem; width: 2.75rem; height: 2.75rem; }
 }
 
 @media (max-width: 420px) {
