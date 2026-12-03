@@ -22,42 +22,54 @@ Then open http://localhost:8000.
 
 To see the page when ordering is closed, open http://localhost:8000/?preview=thu-11:00.
 
-## Change the seasonal cookie
+## Change the flavors
 
-Update three places, then place a test order:
+The Google Form question "Build your box" is a grid: one row per flavor, each
+answered 0, 6 or 12. The website shows the same three choices on each flavor card
+and sends one answer per row, so a flavor nobody picked is sent as 0.
 
-1. In `index.html`, find `SEASONAL FLAVOR`. Change the photo, name and note on that flavor card, and the second photo in the "Half and half" card.
-2. In the Google Form, update the answer choices in "Choose your box".
-3. In `js/order.js`, update the `seasonal` and `half` answers so they match the Google Form exactly, emoji included.
+To swap a flavor, change it in three places:
 
-The answer choices in "Choose your box" have to match `BOXES` in `js/order.js`
-character for character, emoji and em dash included. These are the ones in use:
+1. In the Google Form, rename the grid row (or add one).
+2. In `index.html`, find `BUILD YOUR BOX` and edit that flavor's card: the photo,
+   the name, the note, and the `data-flavor` key.
+3. In `js/order.js`, update the matching entry in `FLAVORS` so the key and the
+   `entry.` ID line up with the form.
 
-```
-🍪 6 — Brown Butter Chocolate Chip
-🍪 12 — Brown Butter Chocolate Chip
-☃️ 6 — Brown Butter Snickerdoodle
-☃️ 12 — Brown Butter Snickerdoodle
-🤎 12 — Half Chocolate Chip + Half Snickerdoodle
-```
+Every row of the grid is required, so each flavor needs an entry in `FLAVORS`.
+A row in the form with no entry here would make Google reject every order.
 
-Google records whatever text the website sends, even text that isn't one of the
-answer choices (tested), so a mismatch doesn't lose the order. It does land in
-the spreadsheet as an off-menu label, which throws off the form's own summary and
-any filter or sort by box, so copy and paste rather than retyping.
+To find a new row's `entry.` ID: open the form, view the page source, search for
+`FB_PUBLIC_LOAD_DATA_`, and look for the row label.
 
-No photo of the new flavor yet? Put this in place of the `<img>` on its card, and
-swap in the real photo when you have one:
+Box sizes live in `TOTALS` in `js/order.js`, keyed by how many cookies are in the
+box. The answers there must match the "Your order total" choices in the form
+exactly. Adding 18 cookies means adding `"18"` there and a matching choice in the
+form.
+
+No photo of a new flavor yet? Put this in place of the `<img>` on its card:
 
 ```html
 <span class="flavor-photo flavor-photo--soon" aria-hidden="true">&#10022;</span>
 ```
 
-Flavor photos match each other: a cookie broken in half and stacked on the white plate, seen from the side, cropped square and close around the cookie. Crop it square in the Photos app and export it into `Photos/`, then run this from the project folder:
+(The CSS for that shape was removed when the pair layout went away. Add a circle
+back, or crop a photo first.)
+
+Flavor photos match each other: close and square around the cookie on the white
+plate. Crop it square in the Photos app and export it into `Photos/`, then run
+this from the project folder:
 
 ```
 sips -s format jpeg -s formatOptions 80 -Z 480 Photos/NEW.jpg --out assets/img/flavor-NEW.jpg
 ```
+
+## The hero and link preview
+
+Both come from the same photo. `assets/img/hero-winter-600.jpg` and
+`-1200.jpg` are square, for the circle on the front page.
+`assets/img/og-share.jpg` is 1200x630, and is what shows up when the site is
+sent in a text message. Keep that filename when you change it.
 
 ## Change the ordering days
 

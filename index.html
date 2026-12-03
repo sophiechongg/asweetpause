@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://asweetpausebakery.com/assets/img/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Brown butter chocolate chip cookies on a plate, next to a candle and a book">
+  <meta property="og:image:alt" content="Brown butter cookies on a white plate, resting on a book beside a crystal jar and a red poinsettia, on a gold tray">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://asweetpausebakery.com/">
   <meta property="og:type" content="website">
@@ -52,11 +52,11 @@
 
         <div class="seal">
           <img class="seal-photo"
-               src="assets/img/hero-table-600.jpg"
-               srcset="assets/img/hero-table-600.jpg 600w, assets/img/hero-table-1200.jpg 1200w"
+               src="assets/img/hero-winter-600.jpg"
+               srcset="assets/img/hero-winter-600.jpg 600w, assets/img/hero-winter-1200.jpg 1200w"
                sizes="(max-width: 860px) 18rem, 420px"
                width="1200" height="1200"
-               alt="Two brown butter chocolate chip cookies on a white plate, next to a lit candle and a book on a wooden table">
+               alt="Brown butter cookies on a white plate, resting on a book beside a crystal jar and a red poinsettia, on a gold tray">
           <svg class="seal-ring" viewBox="0 0 500 500" aria-hidden="true">
             <defs>
               <path id="ring-path" d="M250,250 m-226,0 a226,226 0 1,1 452,0 a226,226 0 1,1 -452,0"/>
@@ -89,70 +89,59 @@
           <div class="form-section">
             <h3><span class="step-number">1</span> Your cookies</h3>
 
-            <fieldset class="field" data-message="Choose a flavor.">
-              <legend class="field-label">Flavor</legend>
+            <!-- BUILD YOUR BOX: one row per flavor, each 0, 6 or 12, matching the grid
+                 in the Google Form. Each flavor's entry ID lives in js/order.js. To add or
+                 retire a flavor, change a card here and the FLAVORS list in js/order.js. -->
+            <fieldset class="field" data-message="Pick 6 or 12 cookies in total." data-builder>
+              <legend class="field-label">Build your box</legend>
               <div class="flavors">
-                <label class="flavor">
-                  <input type="radio" name="flavor" value="signature" required>
-                  <span class="flavor-card">
+                <div class="flavor" data-flavor="signature">
+                  <div class="flavor-card">
                     <img class="flavor-photo" src="assets/img/flavor-chocolate-chip.jpg" alt="" width="480" height="480" loading="lazy">
                     <span class="flavor-text">
-                      <span class="flavor-name">Brown butter chocolate chip</span>
+                      <span class="flavor-name" id="name-signature">Brown butter chocolate chip</span>
                       <span class="flavor-note">Crisp edges, chewy middle, sea salt on top.</span>
                     </span>
-                  </span>
-                </label>
+                    <span class="qty" role="group" aria-labelledby="name-signature">
+                      <label class="qty-option"><input type="radio" name="qty-signature" value="0" checked><span>0</span></label>
+                      <label class="qty-option"><input type="radio" name="qty-signature" value="6"><span>6</span></label>
+                      <label class="qty-option"><input type="radio" name="qty-signature" value="12"><span>12</span></label>
+                    </span>
+                  </div>
+                </div>
 
-                <!-- SEASONAL FLAVOR: change the photo, name and note on this card and the second photo
-                     in "Half and half". Then update the seasonal answers in js/order.js and the Google Form.
-                     No photo yet? The README shows a placeholder shape to use in place of the img. -->
-                <label class="flavor">
-                  <input type="radio" name="flavor" value="seasonal" required>
-                  <span class="flavor-card">
+                <div class="flavor" data-flavor="seasonal">
+                  <div class="flavor-card">
                     <img class="flavor-photo" src="assets/img/flavor-snickerdoodle.jpg" alt="" width="480" height="480" loading="lazy">
                     <span class="flavor-text">
-                      <span class="flavor-name">Brown butter snickerdoodle</span>
+                      <span class="flavor-name" id="name-seasonal">Brown butter snickerdoodle</span>
                       <span class="flavor-note">Cinnamon sugar, soft in the middle, crisp at the edge.</span>
                     </span>
-                  </span>
-                </label>
-
-                <label class="flavor">
-                  <input type="radio" name="flavor" value="half" required>
-                  <span class="flavor-card">
-                    <span class="flavor-photo flavor-photo--pair">
-                      <img src="assets/img/flavor-chocolate-chip.jpg" alt="" width="480" height="480" loading="lazy">
-                      <img src="assets/img/flavor-snickerdoodle.jpg" alt="" width="480" height="480" loading="lazy">
+                    <span class="qty" role="group" aria-labelledby="name-seasonal">
+                      <label class="qty-option"><input type="radio" name="qty-seasonal" value="0" checked><span>0</span></label>
+                      <label class="qty-option"><input type="radio" name="qty-seasonal" value="6"><span>6</span></label>
+                      <label class="qty-option"><input type="radio" name="qty-seasonal" value="12"><span>12</span></label>
                     </span>
+                  </div>
+                </div>
+
+                <div class="flavor" data-flavor="winter">
+                  <div class="flavor-card">
+                    <img class="flavor-photo" src="assets/img/flavor-ginger-molasses.jpg" alt="" width="480" height="480" loading="lazy">
                     <span class="flavor-text">
-                      <span class="flavor-name">Half and half</span>
-                      <span class="flavor-note">Six chocolate chip, six snickerdoodle, in a box of 12.</span>
+                      <span class="flavor-name" id="name-winter">Brown butter ginger molasses</span>
+                      <span class="flavor-note">Warm spice and molasses, rolled in sugar.</span>
                     </span>
-                  </span>
-                </label>
+                    <span class="qty" role="group" aria-labelledby="name-winter">
+                      <label class="qty-option"><input type="radio" name="qty-winter" value="0" checked><span>0</span></label>
+                      <label class="qty-option"><input type="radio" name="qty-winter" value="6"><span>6</span></label>
+                      <label class="qty-option"><input type="radio" name="qty-winter" value="12"><span>12</span></label>
+                    </span>
+                  </div>
+                </div>
               </div>
-              <p class="field-note">Cookies are baked six to a flavor, so a box of 12 can hold two. Ginger molasses is still brewing, and joins the menu next week.</p>
-              <p class="field-error"></p>
-            </fieldset>
-
-            <fieldset class="field" data-message="Choose a box of 6 or 12.">
-              <legend class="field-label">Box</legend>
-              <div class="sizes">
-                <label class="size">
-                  <input type="radio" name="size" value="6" required>
-                  <span class="size-card">
-                    <span class="size-count">6 cookies</span>
-                    <span class="size-price">$15</span>
-                  </span>
-                </label>
-                <label class="size">
-                  <input type="radio" name="size" value="12" required>
-                  <span class="size-card">
-                    <span class="size-count">12 cookies</span>
-                    <span class="size-price">$25</span>
-                  </span>
-                </label>
-              </div>
+              <p class="basket" data-basket></p>
+              <p class="field-note">Cookies come six to a flavor, so a box of 12 can hold two.</p>
               <p class="field-error"></p>
             </fieldset>
 

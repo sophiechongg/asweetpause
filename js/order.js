@@ -14,7 +14,6 @@
     name: "entry.525963068",
     email: "entry.668126318",
     phone: "entry.1012476030",
-    box: "entry.1845016377",
     address: "entry.808687894",
     notes: "entry.1726545982",
     total: "entry.1527445305",
@@ -22,21 +21,17 @@
     allergies: "entry.2094843500"
   };
 
-  // "Choose your box" answers, by box size and flavor.
-  // SEASONAL FLAVOR: update the "seasonal" and "half" answers each season.
-  var BOXES = {
-    "6": {
-      signature: "🍪 6 — Brown Butter Chocolate Chip",
-      seasonal: "☃️ 6 — Brown Butter Snickerdoodle"
-    },
-    "12": {
-      signature: "🍪 12 — Brown Butter Chocolate Chip",
-      seasonal: "☃️ 12 — Brown Butter Snickerdoodle",
-      half: "🤎 12 — Half Chocolate Chip + Half Snickerdoodle"
-    }
-  };
+  // "Build your box" is a grid in the Google Form: one row per flavor, each
+  // answered 0, 6 or 12. The key matches data-flavor on the cards in index.html.
+  // To add or retire a flavor, change this list and the cards to match the form.
+  var FLAVORS = [
+    { key: "signature", entry: "entry.1845016377" },  // Brown Butter Chocolate Chip
+    { key: "seasonal", entry: "entry.369728601" },    // Brown Butter Snickerdoodle
+    { key: "winter", entry: "entry.1485127787" }      // Brown Butter Ginger Molasses
+  ];
 
-  // "Your order total" answers, by box size
+  // "Your order total" answers, by how many cookies are in the box.
+  // Only the sizes listed here can be ordered.
   var TOTALS = {
     "6": { price: 15, answer: "$15 — 6 cookies" },
     "12": { price: 25, answer: "$25 — 12 cookies" }
@@ -56,9 +51,8 @@
     return;
   }
 
-  var halfAndHalf = form.querySelector('input[name="flavor"][value="half"]');
-  var boxOf6 = form.querySelector('input[name="size"][value="6"]');
-  var boxOf12 = form.querySelector('input[name="size"][value="12"]');
+  var builder = form.querySelector("[data-builder]");
+  var basket = form.querySelector("[data-basket]");
   var payTotal = form.querySelector("[data-pay-total]");
   var submitButton = form.querySelector('button[type="submit"]');
   var sendError = form.querySelector(".form-message");
@@ -79,6 +73,7 @@
   });
 
   function isAnswered(field) {
+    if (field === builder) return orderTotal() !== null;
     return Array.prototype.every.call(field.querySelectorAll("input, textarea"), function (input) {
       if (input.type === "radio") return input.checkValidity();
       if (!input.value.trim()) return false;
@@ -101,20 +96,51 @@
     if (field && field.querySelector(".field-error").textContent) checkField(field);
   }
 
+  // How many of each flavor, straight from the 0 / 6 / 12 controls
+  function chosen() {
+    var picked = {};
+    FLAVORS.forEach(function (flavor) {
+      picked[flavor.key] = Number(form.elements["qty-" + flavor.key].value) || 0;
+    });
+    return picked;
+  }
+
+  function cookieCount() {
+    var picked = chosen();
+    return FLAVORS.reduce(function (sum, flavor) { return sum + picked[flavor.key]; }, 0);
+  }
+
+  function orderTotal() {
+    return TOTALS[String(cookieCount())] || null;
+  }
+
   function buttonLabel() {
-    var total = TOTALS[answer("size")];
+    var total = orderTotal();
     return total ? "Place order · $" + total.price : "Place order";
   }
 
-  // Half and half only comes in a box of 12: picking it selects the 12 box
-  // and makes the 6 box unavailable
-  function matchBoxToFlavor() {
-    boxOf6.disabled = halfAndHalf.checked;
-    if (halfAndHalf.checked) {
-      boxOf6.checked = false;
-      boxOf12.checked = true;
+  // Keeps the cards, the running count and the price in step with the controls
+  function updateBox() {
+    var picked = chosen();
+    var count = cookieCount();
+    var total = orderTotal();
+
+    FLAVORS.forEach(function (flavor) {
+      var card = form.querySelector('[data-flavor="' + flavor.key + '"]');
+      if (card) card.classList.toggle("is-picked", picked[flavor.key] > 0);
+    });
+
+    if (count === 0) {
+      basket.textContent = "6 cookies $15 · 12 cookies $25";
+      basket.setAttribute("data-state", "empty");
+    } else if (total) {
+      basket.textContent = count + " cookies · $" + total.price;
+      basket.setAttribute("data-state", "ready");
+    } else {
+      basket.textContent = count + " cookies — boxes come in 6 or 12";
+      basket.setAttribute("data-state", "over");
     }
-    var total = TOTALS[answer("size")];
+
     payTotal.textContent = total ? "$" + total.price : "your total";
     submitButton.textContent = buttonLabel();
   }
@@ -122,8 +148,8 @@
   form.addEventListener("input", function (event) {
     recheck(event.target.closest(".field[data-message]"));
   });
-  form.addEventListener("change", function (event) {
-    matchBoxToFlavor();
+  form.addEventListener("change", function () {
+    updateBox();
     requiredFields.forEach(function (field) { recheck(field); });
   });
 
@@ -139,13 +165,16 @@
       return;
     }
 
-    var size = answer("size");
-    var total = TOTALS[size];
+    var picked = chosen();
+    var total = orderTotal();
     var data = new URLSearchParams();
     data.append(QUESTIONS.name, answer("name"));
     data.append(QUESTIONS.email, answer("email"));
     data.append(QUESTIONS.phone, answer("phone"));
-    data.append(QUESTIONS.box, BOXES[size][answer("flavor")]);
+    // Every row of the grid is required, so a flavor left out is sent as 0
+    FLAVORS.forEach(function (flavor) {
+      data.append(flavor.entry, String(picked[flavor.key]));
+    });
     data.append(QUESTIONS.address, answer("address"));
     data.append(QUESTIONS.notes, answer("notes") || "None");         // required in the Google Form
     data.append(QUESTIONS.total, total.answer);
@@ -188,5 +217,5 @@
     done.focus({ preventScroll: true });
   }
 
-  matchBoxToFlavor();
+  updateBox();
 })();
