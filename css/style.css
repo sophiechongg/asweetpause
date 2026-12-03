@@ -471,6 +471,15 @@ p { margin: 0; }
 .order-done:focus { outline: none; }
 .signoff { font-family: var(--display); font-size: 2rem; color: var(--butter); }
 
+/* A wide photo between the order form and the about section */
+
+.band { padding-block: clamp(3rem, 7vw, 5rem); }
+.band .wrap { max-width: 52rem; }
+.band img {
+  width: 100%;
+  border-radius: 1.5rem;
+}
+
 /* About */
 
 .about .wrap {
