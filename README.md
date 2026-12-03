@@ -64,6 +64,18 @@ this from the project folder:
 sips -s format jpeg -s formatOptions 80 -Z 480 Photos/NEW.jpg --out assets/img/flavor-NEW.jpg
 ```
 
+Some iPhone photos are stored sideways with a tag that says which way is up, and
+some tools drop that tag and leave the picture on its side. To check a photo
+before using it, compare what the file holds with how it is meant to show:
+
+```
+sips -g pixelWidth -g pixelHeight Photos/NEW.jpg
+mdls -raw -name kMDItemPixelWidth Photos/NEW.jpg; echo; mdls -raw -name kMDItemPixelHeight Photos/NEW.jpg
+```
+
+If those two disagree, the photo is one of those, and the crop needs turning:
+`sips -r 90 crop.jpg --out upright.jpg` (use 270 if 90 turns it the wrong way).
+
 ## The hero and link preview
 
 Both come from the same photo. `assets/img/hero-winter-600.jpg` and
