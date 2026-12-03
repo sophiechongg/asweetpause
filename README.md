@@ -43,9 +43,9 @@ To find a new row's `entry.` ID: open the form, view the page source, search for
 `FB_PUBLIC_LOAD_DATA_`, and look for the row label.
 
 Box sizes live in `TOTALS` in `js/order.js`, keyed by how many cookies are in the
-box. The answers there must match the "Your order total" choices in the form
-exactly. Adding 18 cookies means adding `"18"` there and a matching choice in the
-form.
+box: 6 for $15, 12 for $25, 18 for $37. The answers there must match the "Your
+order total" choices in the form exactly. Any combination of flavors that adds up
+to one of those sizes can be ordered; anything else is refused before sending.
 
 No photo of a new flavor yet? Put this in place of the `<img>` on its card:
 

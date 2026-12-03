@@ -34,7 +34,8 @@
   // Only the sizes listed here can be ordered.
   var TOTALS = {
     "6": { price: 15, answer: "$15 — 6 cookies" },
-    "12": { price: 25, answer: "$25 — 12 cookies" }
+    "12": { price: 25, answer: "$25 — 12 cookies" },
+    "18": { price: 37, answer: "$37 — 18 cookies" }
   };
 
   var form = document.getElementById("order-form");
@@ -131,13 +132,13 @@
     });
 
     if (count === 0) {
-      basket.textContent = "6 cookies $15 · 12 cookies $25";
+      basket.textContent = "6 for $15 · 12 for $25 · 18 for $37";
       basket.setAttribute("data-state", "empty");
     } else if (total) {
       basket.textContent = count + " cookies · $" + total.price;
       basket.setAttribute("data-state", "ready");
     } else {
-      basket.textContent = count + " cookies — boxes come in 6 or 12";
+      basket.textContent = count + " cookies — boxes come in 6, 12 or 18";
       basket.setAttribute("data-state", "over");
     }
 
