@@ -475,9 +475,23 @@ p { margin: 0; }
 
 .band { padding-block: clamp(3rem, 7vw, 5rem); }
 .band .wrap { max-width: 52rem; }
+.band figure { margin: 0; }
 .band img {
   width: 100%;
   border-radius: 1.5rem;
+}
+.band figcaption {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 1.15rem;
+  text-align: center;
+}
+.band-what { font-size: 0.95rem; color: var(--muted); }
+.band-wish {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 4.5vw, 2.15rem);
+  line-height: 1.15;
+  color: var(--butter);
 }
 
 /* About */

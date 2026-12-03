@@ -76,6 +76,13 @@ mdls -raw -name kMDItemPixelWidth Photos/NEW.jpg; echo; mdls -raw -name kMDItemP
 If those two disagree, the photo is one of those, and the crop needs turning:
 `sips -r 90 crop.jpg --out upright.jpg` (use 270 if 90 turns it the wrong way).
 
+## The holiday greeting
+
+Under the photo of the stacked cookies is a caption. The second line,
+"Happy holidays from Ann Arbor", is seasonal: in `index.html`, find
+`HOLIDAY GREETING` and change that line or delete it when the season turns. The
+first line names the flavors in the photo, so it changes when the photo does.
+
 ## The hero and link preview
 
 Both come from the same photo. `assets/img/hero-winter-600.jpg` and
